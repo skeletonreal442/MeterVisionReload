@@ -1649,3 +1649,45 @@ html.phone-blocked .phone-gate {
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ─── New Year theme (Dec 1 — Jan 1 20:00 MSK): only snow + hat ─── */
+.ny-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none !important;
+  z-index: 40;
+  mix-blend-mode: screen;
+}
+
+/* Santa hat — Chrome-style: perched on top-left of the eye */
+.ny-hat {
+  position: absolute;
+  left: 28%;
+  top: 28%;
+  width: 34%;
+  height: auto;
+  transform: translate(-18%, -82%) rotate(-28deg);
+  transform-origin: 70% 85%;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  animation: ny-hat-bob 3.2s ease-in-out infinite;
+}
+@keyframes ny-hat-bob {
+  0%, 100% { transform: translate(-18%, -82%) rotate(-28deg); }
+  50% { transform: translate(-18%, -80%) rotate(-24deg); }
+}
+@media (max-width: 900px) {
+  .ny-hat {
+    left: 26%;
+    top: 26%;
+    width: 38%;
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-hat { animation: none; }
+  .ny-snow { display: none !important; }
+}
